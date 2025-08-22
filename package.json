@@ -1,0 +1,26 @@
+{
+  "name": "voice-to-slides",
+  "version": "1.0.0",
+  "description": "Voice to Slides Generator - Transform audio into presentations",
+  "scripts": {
+    "start": "node start-app.js",
+    "start:win": "start-app.bat",
+    "start:ps": "powershell -ExecutionPolicy Bypass -File start-app.ps1",
+    "stop": "stop-app.bat",
+    "dev": "npm run start",
+    "backend": "cd Voice_to_Slide_Generator/backend && npm start",
+    "frontend": "cd Voice_to_Slide_Generator/frontend/v2s-frontend && npm run dev",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "install:backend": "cd Voice_to_Slide_Generator/backend && npm install",
+    "install:frontend": "cd Voice_to_Slide_Generator/frontend/v2s-frontend && npm install",
+    "test:backend": "cd Voice_to_Slide_Generator/backend && npm test",
+    "test:frontend": "cd Voice_to_Slide_Generator/frontend/v2s-frontend && npm test"
+  },
+  "keywords": ["voice", "slides", "presentation", "AI", "speech-to-text"],
+  "author": "Voice to Slides Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}

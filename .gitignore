@@ -1,0 +1,273 @@
+# Environment Variables
+.env
+.env.local
+.env.production
+.env.development
+.env.test
+.env.*
+!.env.example
+
+# API Keys and Secrets
+*.key
+*.pem
+*.cert
+*.crt
+secrets/
+credentials/
+
+# Dependencies
+node_modules/
+bower_components/
+jspm_packages/
+package-lock.json.backup
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+.turbo/
+.vercel/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Testing
+coverage/
+.nyc_output/
+test-results/
+junit.xml
+*.lcov
+
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude AI
+.claude/
+.claude_code/
+.claude_cache/
+
+# Template and buildathon files
+template_buildathon/
+buildathon_templates/
+*/template_buildathon/
+
+# Temporary files
+temp/
+tmp/
+temp_uploads/
+temp_processed/
+uploads/
+downloads/
+exports/
+*.temp
+*.tmp
+*.cache
+
+# Audio files (uploaded/processed)
+*.mp3
+*.m4a
+*.wav
+*.webm
+*.ogg
+*.flac
+!test_data/**/*.mp3
+!test_data/**/*.m4a
+!fixtures/**/*.mp3
+!fixtures/**/*.m4a
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+data/
+database/
+
+# Redis
+dump.rdb
+redis.conf.local
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Python (if any scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Docker
+.dockerignore.local
+docker-compose.override.yml
+docker-compose.local.yml
+
+# Deployment
+.serverless/
+.firebase/
+.netlify/
+*.zip
+*.tar.gz
+deployment/
+deploy/
+
+# PM2
+.pm2/
+pm2.config.local.js
+ecosystem.config.local.js
+
+# Monitoring
+.sentryclirc
+sentry.properties
+
+# Documentation build
+docs/_build/
+docs/.jekyll-cache/
+site/
+
+# Miscellaneous
+*.orig
+*.rej
+.sass-cache/
+*.css.map
+*.js.map
+*.min.js.map
+*.min.css.map
+.grunt/
+.fusebox/
+.dynamodb/
+.tern-port
+.vscode-test/
+.yarn-integrity
+.eslintcache
+.stylelintcache
+
+# Test outputs
+test-report.html
+test-report.xml
+mochawesome-report/
+
+# Lock files (keep only one)
+yarn.lock
+pnpm-lock.yaml
+
+# Specific project files to ignore
+nul
+*.backup
+*.old
+debug_*.js
+test_*.js
+!test_*.test.js
+verify-*.js
+!jest.setup.js
+!jest.config.js
+
+# Keep important config files
+!.gitignore
+!.prettierrc
+!.eslintrc.json
+!tsconfig.json
+!next.config.js
+!tailwind.config.js
+!postcss.config.js
+
+# Batch files for Windows (optional - remove if needed for deployment)
+*.bat
+!start-app.bat
+!stop-app.bat
+!start.bat
+!debug-start.bat
+
+# PowerShell scripts (optional - remove if needed)
+*.ps1
+!start-app.ps1
+
+# Generated test files
+test_*.html
+!test/**/*.html
+test_*.pdf
+dark_background_test.pdf
+simple_dark_test.pdf
+test_dark_background.pdf
+
+# Workspace files
+*.code-workspace
+.vscode/settings.json
+.vscode/tasks.json
+.vscode/launch.json
+.vscode/extensions.json
+
+# macOS
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db:encryptable
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*

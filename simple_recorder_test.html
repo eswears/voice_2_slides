@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple MediaRecorder Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button { margin: 10px; padding: 10px 20px; font-size: 16px; }
+        #log { background: #f0f0f0; padding: 10px; margin-top: 20px; min-height: 200px; white-space: pre-wrap; }
+        audio { display: block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Simple MediaRecorder Test</h1>
+    <p>This test will help diagnose MediaRecorder issues.</p>
+    
+    <button id="startBtn">Start Recording (3 seconds)</button>
+    <audio id="audio" controls></audio>
+    <div id="log"></div>
+
+    <script>
+        const log = (msg) => {
+            const timestamp = new Date().toISOString().split('T')[1];
+            document.getElementById('log').textContent += `[${timestamp}] ${msg}\n`;
+            console.log(msg);
+        };
+
+        document.getElementById('startBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('startBtn');
+            btn.disabled = true;
+            
+            log('=== Starting MediaRecorder Test ===');
+            
+            try {
+                // Request microphone
+                log('Requesting microphone access...');
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true
+                    } 
+                });
+                log('✓ Microphone access granted');
+                
+                // Check supported types
+                const types = [
+                    'audio/webm;codecs=opus',
+                    'audio/webm',
+                    'audio/ogg;codecs=opus',
+                    'audio/ogg',
+                    'audio/mp4',
+                ];
+                
+                log('Checking supported MIME types:');
+                let supportedType = null;
+                for (const type of types) {
+                    const supported = MediaRecorder.isTypeSupported(type);
+                    log(`  ${type}: ${supported ? '✓ SUPPORTED' : '✗ not supported'}`);
+                    if (supported && !supportedType) {
+                        supportedType = type;
+                    }
+                }
+                
+                // Create MediaRecorder
+                let recorder;
+                if (supportedType) {
+                    log(`Creating MediaRecorder with: ${supportedType}`);
+                    recorder = new MediaRecorder(stream, { mimeType: supportedType });
+                } else {
+                    log('Creating MediaRecorder with browser default');
+                    recorder = new MediaRecorder(stream);
+                }
+                
+                log(`MediaRecorder created. Actual MIME type: ${recorder.mimeType}`);
+                
+                const chunks = [];
+                
+                // Set up event handlers
+                recorder.onstart = () => {
+                    log('✓ MediaRecorder started');
+                    log(`  State: ${recorder.state}`);
+                };
+                
+                recorder.ondataavailable = (event) => {
+                    log(`Data available: ${event.data.size} bytes`);
+                    if (event.data.size > 0) {
+                        chunks.push(event.data);
+                        log(`  Chunk added. Total chunks: ${chunks.length}`);
+                    }
+                };
+                
+                recorder.onstop = () => {
+                    log('✓ MediaRecorder stopped');
+                    log(`  Total chunks collected: ${chunks.length}`);
+                    
+                    if (chunks.length === 0) {
+                        log('❌ ERROR: No chunks collected!');
+                        btn.disabled = false;
+                        return;
+                    }
+                    
+                    // Create blob
+                    const blob = new Blob(chunks, { type: recorder.mimeType });
+                    log(`✓ Blob created: ${blob.size} bytes, type: ${blob.type}`);
+                    
+                    if (blob.size === 0) {
+                        log('❌ ERROR: Blob is empty!');
+                        btn.disabled = false;
+                        return;
+                    }
+                    
+                    // Create audio URL
+                    const url = URL.createObjectURL(blob);
+                    document.getElementById('audio').src = url;
+                    log('✓ Audio URL created and set to player');
+                    
+                    // Stop all tracks
+                    stream.getTracks().forEach(track => {
+                        track.stop();
+                        log(`  Track stopped: ${track.kind}`);
+                    });
+                    
+                    log('=== Test Complete ===');
+                    btn.disabled = false;
+                };
+                
+                recorder.onerror = (event) => {
+                    log(`❌ MediaRecorder error: ${event.error}`);
+                    btn.disabled = false;
+                };
+                
+                // Start recording with 500ms timeslice
+                log('Starting recording with 500ms timeslice...');
+                recorder.start(500);
+                
+                // Auto-stop after 3 seconds
+                setTimeout(() => {
+                    log('Stopping recording after 3 seconds...');
+                    if (recorder.state === 'recording') {
+                        recorder.stop();
+                    } else {
+                        log(`Warning: Recorder state is ${recorder.state}, not 'recording'`);
+                    }
+                }, 3000);
+                
+            } catch (error) {
+                log(`❌ ERROR: ${error.message}`);
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
